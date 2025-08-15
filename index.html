@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nombre del Token (SYMB) • Token en Solana</title>
+  <meta name="description" content="Landing page profesional para un token en la red Solana. Cambia el nombre, símbolo, dirección del contrato, tokenomics y enlaces." />
+  <link rel="icon" href="/logo.png" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+          colors: {
+            brand: {
+              DEFAULT: '#7c3aed',
+              dark: '#5b21b6',
+              glow: '#a78bfa',
+            },
+            surface: '#0b0b10',
+            card: '#12121a',
+            border: '#242436'
+          },
+          boxShadow: {
+            glow: '0 0 40px rgba(167,139,250,0.15)'
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    .gradient-text { background: linear-gradient(92deg,#fff, #a78bfa 50%, #22d3ee); -webkit-background-clip:text; background-clip:text; color: transparent; }
+    .shine { position: relative; overflow: hidden; }
+    .shine::after { content:''; position:absolute; inset:-150%; background: conic-gradient(from 0deg, transparent, rgba(167,139,250,.12), transparent 30%); animation: spin 6s linear infinite; }
+    @keyframes spin { to { transform: rotate(1turn); } }
+  </style>
+</head>
+<body class="bg-surface text-white font-sans selection:bg-brand/30">
+  <!-- Background decorations -->
+  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-40 left-1/2 h-[40rem] w-[40rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-brand to-cyan-400 opacity-25 blur-3xl"></div>
+    <div class="absolute -bottom-40 left-16 h-[30rem] w-[30rem] rounded-full bg-gradient-to-tr from-cyan-400 to-brand opacity-20 blur-3xl"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-surface/60">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+      <a href="#" class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-xl bg-white/5 ring-1 ring-white/10 flex items-center justify-center">
+          <!-- Logo placeholder -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" class="text-brand">
+            <path d="M3 12h18M12 3v18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="text-sm font-semibold tracking-wide">Nombre del Token <span class="text-brand">(SYMB)</span></span>
+      </a>
+      <nav class="hidden gap-6 text-sm text-white/80 md:flex">
+        <a href="#about" class="hover:text-white">Proyecto</a>
+        <a href="#tokenomics" class="hover:text-white">Tokenomics</a>
+        <a href="#howto" class="hover:text-white">Cómo comprar</a>
+        <a href="#roadmap" class="hover:text-white">Roadmap</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="#buy" class="rounded-xl bg-white/10 px-3 py-2 text-sm font-semibold hover:bg-white/20">Comprar</a>
+        <button id="mobileMenuBtn" class="md:hidden rounded-xl bg-white/10 p-2">☰</button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden border-t border-white/10 bg-surface/80 px-4 py-3 text-sm md:hidden">
+      <a href="#about" class="block py-2">Proyecto</a>
+      <a href="#tokenomics" class="block py-2">Tokenomics</a>
+      <a href="#howto" class="block py-2">Cómo comprar</a>
+      <a href="#roadmap" class="block py-2">Roadmap</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="mx-auto max-w-6xl px-4 pb-16 pt-14 md:pb-24 md:pt-20">
+    <div class="grid items-center gap-10 md:grid-cols-2">
+      <div>
+        <span class="inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs text-white/70">Construido en <strong class="text-white">Solana</strong></span>
+        <h1 class="mt-5 text-4xl font-extrabold leading-tight md:text-5xl">
+          Haz <span class="gradient-text">tu comunidad imparable</span> con <span class="text-brand">SYMB</span>
+        </h1>
+        <p class="mt-4 text-white/80">Un token rápido, accesible y comunitario sobre la red Solana. Tarifas mínimas, transacciones casi instantáneas y una marca que inspira confianza.</p>
+
+        <!-- Token address -->
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <code id="tokenAddress" class="rounded-xl border border-border bg-card/60 px-3 py-2 text-[13px] text-white/80">TU_TOKEN_ADDRESS_AQUI</code>
+          <button id="copyBtn" class="rounded-xl bg-brand px-3 py-2 text-xs font-semibold text-white hover:bg-brand-dark active:scale-[.99]">Copiar dirección</button>
+        </div>
+
+        <!-- CTAs -->
+        <div id="buy" class="mt-6 flex flex-wrap gap-3">
+          <a href="https://raydium.io/swap/" target="_blank" rel="noreferrer" class="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-black hover:opacity-90">Comprar en Raydium</a>
+          <a href="https://solscan.io/token/TU_TOKEN_ADDRESS_AQUI" target="_blank" rel="noreferrer" class="rounded-xl bg-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/20">Ver en Solscan</a>
+          <a href="#howto" class="rounded-xl border border-white/15 px-4 py-2 text-sm font-semibold">Cómo comprar</a>
+        </div>
+
+        <p class="mt-4 text-xs text-white/50">Aviso: esto no es asesoramiento financiero. DYOR.</p>
+      </div>
+
+      <!-- Hero card -->
+      <div class="shine rounded-2xl border border-white/10 bg-card/70 p-6 shadow-glow">
+        <div class="rounded-xl border border-white/10 bg-surface p-6">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-white/80">Métrica en vivo (demo)</h3>
+            <span class="text-xs text-white/50">Actualizable</span>
+          </div>
+          <div class="mt-6 grid grid-cols-3 gap-4 text-center">
+            <div>
+              <div class="text-2xl font-extrabold">400ms</div>
+              <div class="text-xs text-white/60">Finalidad</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold">$0.0001</div>
+              <div class="text-xs text-white/60">Tarifa media</div>
+            </div>
+            <div>
+              <div class="text-2xl font-extrabold">∞</div>
+              <div class="text-xs text-white/60">Escala</div>
+            </div>
+          </div>
+          <div class="mt-6 rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-white/70">
+            Integra aquí widgets reales (por ejemplo, precio desde DexScreener o GeckoTerminal) cuando tengas el contrato.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About / Features -->
+  <section id="about" class="mx-auto max-w-6xl px-4 py-12">
+    <div class="grid gap-6 md:grid-cols-3">
+      <div class="rounded-2xl border border-white/10 bg-card/60 p-6">
+        <div class="mb-3 text-brand">⚡</div>
+        <h3 class="text-lg font-semibold">Rápido y barato</h3>
+        <p class="mt-2 text-sm text-white/70">Solana ofrece latencias bajísimas y costes irrisorios. Ideal para construir utilidades reales para tu comunidad.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-card/60 p-6">
+        <div class="mb-3 text-brand">🛡️</div>
+        <h3 class="text-lg font-semibold">Transparente</h3>
+        <p class="mt-2 text-sm text-white/70">Enlaza el contrato, auditorías y políticas de tesorería para generar confianza desde el día uno.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-card/60 p-6">
+        <div class="mb-3 text-brand">🌐</div>
+        <h3 class="text-lg font-semibold">Comunidad primero</h3>
+        <p class="mt-2 text-sm text-white/70">Crecimiento enfocado en holders: recompensas, misiones y gobierno simple.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tokenomics -->
+  <section id="tokenomics" class="mx-auto max-w-6xl px-4 py-12">
+    <div class="rounded-2xl border border-white/10 bg-card/60 p-8">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl font-extrabold">Tokenomics</h2>
+          <p class="mt-1 text-sm text-white/70">Distribución inicial sugerida. Modifícala según tu plan.</p>
+        </div>
+        <div class="text-sm text-white/60">Suministro total: <span class="font-semibold text-white">1,000,000,000</span> SYMB</div>
+      </div>
+
+      <div class="mt-8 grid gap-8 md:grid-cols-2">
+        <!-- Donut Chart SVG -->
+        <div class="flex items-center justify-center">
+          <svg viewBox="0 0 42 42" class="h-56 w-56 -rotate-90">
+            <!-- Fondo -->
+            <circle cx="21" cy="21" r="15.915" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="6" />
+            <!-- Liquidez 60% -->
+            <circle cx="21" cy="21" r="15.915" fill="none" stroke="#a78bfa" stroke-width="6" stroke-dasharray="60 40" stroke-dashoffset="25" />
+            <!-- Comunidad 25% -->
+            <circle cx="21" cy="21" r="15.915" fill="none" stroke="#22d3ee" stroke-width="6" stroke-dasharray="25 75" stroke-dashoffset="-35" />
+            <!-- Tesorería 10% -->
+            <circle cx="21" cy="21" r="15.915" fill="none" stroke="#f472b6" stroke-width="6" stroke-dasharray="10 90" stroke-dashoffset="-60" />
+            <!-- Desarrollo 5% -->
+            <circle cx="21" cy="21" r="15.915" fill="none" stroke="#34d399" stroke-width="6" stroke-dasharray="5 95" stroke-dashoffset="-70" />
+          </svg>
+        </div>
+        <div class="grid gap-3">
+          <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3">
+            <span class="text-sm text-white/80">Liquidez y LP</span>
+            <span class="text-sm font-semibold">60%</span>
+          </div>
+          <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3">
+            <span class="text-sm text-white/80">Comunidad & Recompensas</span>
+            <span class="text-sm font-semibold">25%</span>
+          </div>
+          <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3">
+            <span class="text-sm text-white/80">Tesorería</span>
+            <span class="text-sm font-semibold">10%</span>
+          </div>
+          <div class="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 p-3">
+            <span class="text-sm text-white/80">Desarrollo</span>
+            <span class="text-sm font-semibold">5%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 rounded-xl border border-white/10 bg-white/5 p-4 text-xs text-white/60">
+        * Considera añadir vesting/bloqueos para equipo/tesorería y enlazar contratos de bloqueo.
+      </div>
+    </div>
+  </section>
+
+  <!-- How to buy -->
+  <section id="howto" class="mx-auto max-w-6xl px-4 py-12">
+    <div class="grid gap-6 md:grid-cols-3">
+      <div class="rounded-2xl border border-white/10 bg-card/60 p-6">
+        <h3 class="text-lg font-semibold">1) Instala Phantom</h3>
+        <p class="mt-2 text-sm text-white/70">Descarga la wallet Phantom para navegador o móvil y crea una cuenta. Guarda tu frase semilla en un lugar seguro.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-card/60 p-6">
+        <h3 class="text-lg font-semibold">2) Consigue SOL</h3>
+        <p class="mt-2 text-sm text-white/70">Compra SOL en tu exchange preferido y envíalo a tu dirección de Phantom para pagar las comisiones.</p>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-card/60 p-6">
+        <h3 class="text-lg font-semibold">3) Intercambia por SYMB</h3>
+        <p class="mt-2 text-sm text-white/70">Usa Raydium, Jupiter o Kamino para intercambiar SOL/USDC por <strong>SYMB</strong> usando la dirección del contrato.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section id="roadmap" class="mx-auto max-w-6xl px-4 py-12">
+    <h2 class="text-2xl font-extrabold">Roadmap</h2>
+    <ol class="mt-6 space-y-4">
+      <li class="rounded-2xl border border-white/10 bg-card/60 p-6">
+        <div class="text-sm text-white/50">Fase 1</div>
+        <div class="mt-1 font-semibold">Lanzamiento & Liquidez</div>
+        <p class="mt-2 text-sm text-white/70">Mint del token, despliegue de liquidez inicial y verificación en Solscan.</p>
+      </li>
+      <li class="rounded-2xl border border-white/10 bg-card/60 p-6">
+        <div class="text-sm text-white/50">Fase 2</div>
+        <div class="mt-1 font-semibold">Comunidad & Colaboraciones</div>
+        <p class="mt-2 text-sm text-white/70">Campañas en redes, listas blancas y primeras utilidades.</p>
+      </li>
+      <li class="rounded-2xl border border-white/10 bg-card/60 p-6">
+        <div class="text-sm text-white/50">Fase 3</div>
+        <div class="mt-1 font-semibold">Utilidad & Gobernanza</div>
+        <p class="mt-2 text-sm text-white/70">Lanzamiento de dApp ligera, votaciones y nuevas integraciones.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Community / Footer -->
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <div class="rounded-2xl border border-white/10 bg-gradient-to-tr from-white/5 to-white/10 p-8 text-center">
+      <h3 class="text-xl font-bold">Únete a la comunidad</h3>
+      <p class="mt-2 text-sm text-white/70">Sigue las novedades, comparte feedback y crece con nosotros.</p>
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <a href="https://x.com/" target="_blank" rel="noreferrer" class="rounded-xl border border-white/15 bg-card px-4 py-2 text-sm">X (Twitter)</a>
+        <a href="https://t.me/" target="_blank" rel="noreferrer" class="rounded-xl border border-white/15 bg-card px-4 py-2 text-sm">Telegram</a>
+        <a href="https://discord.gg/" target="_blank" rel="noreferrer" class="rounded-xl border border-white/15 bg-card px-4 py-2 text-sm">Discord</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10 py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 text-center md:flex-row md:text-left">
+      <p class="text-xs text-white/50">© <span id="year"></span> Nombre del Token (SYMB). Todos los derechos reservados.</p>
+      <div class="flex gap-4 text-xs text-white/50">
+        <a href="#" class="hover:text-white/70">Términos</a>
+        <a href="#" class="hover:text-white/70">Privacidad</a>
+        <a href="#" class="hover:text-white/70">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    if (mobileBtn) mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Copy address
+    const copyBtn = document.getElementById('copyBtn');
+    const tokenAddressEl = document.getElementById('tokenAddress');
+    if (copyBtn && tokenAddressEl) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(tokenAddressEl.textContent.trim());
+          copyBtn.textContent = '¡Copiado!';
+          setTimeout(() => (copyBtn.textContent = 'Copiar dirección'), 1500);
+        } catch (e) {
+          alert('No se pudo copiar. Copia manualmente.');
+        }
+      });
+    }
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
